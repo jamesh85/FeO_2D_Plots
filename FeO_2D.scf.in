@@ -1,0 +1,41 @@
+&CONTROL
+  calculation = 'scf'
+  prefix = 'feo2d'
+  outdir = './tmp'
+  pseudo_dir = './pseudo'
+  tstress = .true.
+  tprnfor = .true.
+/
+
+&SYSTEM
+  ibrav = 0
+  nat = 2
+  ntyp = 2
+  ecutwfc = 60
+  ecutrho = 480
+  occupations = 'smearing'
+  smearing = 'mp'
+  degauss = 0.02
+  input_dft = 'PBE'
+  nosym = .true.
+/
+
+&ELECTRONS
+  conv_thr = 1.0d-8
+/
+
+CELL_PARAMETERS angstrom
+  3.9   0.0   0.0
+  0.0   3.9   0.0
+  0.0   0.0  20.0   ! vacuum
+
+ATOMIC_SPECIES
+  Fe 55.845 Fe.pbe-spn-kjpaw_psl.1.0.0.UPF
+  O  15.999 O.pbe-n-kjpaw_psl.1.0.0.UPF
+
+ATOMIC_POSITIONS crystal
+  Fe 0.0  0.0  0.0
+  O  0.5  0.5  0.0
+
+K_POINTS automatic
+  12 12 1  0 0 0
